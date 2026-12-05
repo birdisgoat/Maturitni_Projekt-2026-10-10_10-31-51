@@ -6,7 +6,7 @@ using System.Collections;
 public class PlayerUiManager : NetworkBehaviour
 {
 
-    private Canvas playerCanvas;
+    public Canvas playerCanvas;
     public bool isActive;
     private InputAction escInput;
     [SerializeField] private TMP_Text sessionCodeText;
@@ -14,7 +14,6 @@ public class PlayerUiManager : NetworkBehaviour
 
     public override void OnNetworkSpawn()
     {
-        playerCanvas = GetComponentInChildren<Canvas>();
         playerCanvas.gameObject.SetActive(false);
         sessionCodeText.text = Connect.SessionCode;
         isActive = false;

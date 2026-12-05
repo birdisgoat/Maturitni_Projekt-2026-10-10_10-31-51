@@ -19,8 +19,7 @@ public class Connect : MonoBehaviour
     private async void Start()
     {
         SessionCode = "";
-        var options = new InitializationOptions()
-       .SetProfile("player" + Random.Range(0, 100000));
+        var options = new InitializationOptions().SetProfile("player" + Random.Range(0, 100000));
         await UnityServices.InitializeAsync();
         await AuthenticationService.Instance.SignInAnonymouslyAsync();
 
@@ -48,7 +47,6 @@ public class Connect : MonoBehaviour
             MaxPlayers = 2
         }.WithRelayNetwork();
         var session = await MultiplayerService.Instance.CreateSessionAsync(options);
-        Debug.Log("Kód: " + session.Code);
         SessionCode = session.Code;
         return session.Code;
     }
